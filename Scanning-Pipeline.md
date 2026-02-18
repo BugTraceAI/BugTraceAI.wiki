@@ -1,16 +1,16 @@
 # Scanning Pipeline
 
-The BugTraceAI-CLI scanning engine operates as a five-phase pipeline. Each phase builds on the results of the previous phase, progressively narrowing from broad discovery to specific, validated findings.
+The BugTraceAI-CLI scanning engine operates as a six-phase pipeline. Each phase builds on the results of the previous phase, progressively narrowing from broad discovery to specific, validated findings with enriched PoC and comprehensive reports.
 
 ---
 
 ## Pipeline Overview
 
 ```
-Phase 1         Phase 2         Phase 3           Phase 4           Phase 5
-DISCOVERY  -->  ANALYSIS   -->  CONSOLIDATION -->  EXPLOITATION  -->  VALIDATION
-(Crawl &        (Multi-AI       (Deduplicate &     (Specialized       (Browser +
- Spider)         Consensus)      Prioritize)        Agents)            Vision AI)
+Phase 1         Phase 2         Phase 3           Phase 4           Phase 5           Phase 6
+DISCOVERY  -->  ANALYSIS   -->  CONSOLIDATION -->  EXPLOITATION  -->  VALIDATION   -->  REPORTING
+(Crawl &        (Multi-AI       (Deduplicate &     (Specialized       (Browser +        (PoC Enrichment
+ Spider)         Consensus)      Prioritize)        Agents)            Vision AI)         + AI Reports)
 ```
 
 ---
@@ -163,6 +163,51 @@ See [[Validation System]] for the full validation architecture.
 
 ---
 
+## Phase 6: Reporting
+
+**Goal**: Enrich validated findings with detailed PoC and generate comprehensive reports.
+
+### What Happens
+
+1. Validated findings are **grouped by vulnerability type** (SQLi, XSS, LFI, etc.)
+2. Each group receives **batch PoC enrichment** via a single LLM call per type
+3. The LLM generates exploitation details, reproduction steps, and impact analysis
+4. **WET/DRY traceability**: Raw LLM responses (WET) and parsed results (DRY) are saved separately for debugging
+5. **AI-generated reports**: Technical assessment and executive summary are generated in parallel
+6. Reports are output in Markdown, HTML, and JSON formats
+
+### WET/DRY Traceability
+
+The reporting phase uses a WET/DRY pipeline for full auditability:
+
+| File | Content | Purpose |
+|------|---------|---------|
+| `poc_enrichment/wet/{type}_wet.json` | Raw LLM response | Debug LLM quality issues |
+| `poc_enrichment/dry/{type}_dry.json` | Parsed PoC data | Debug parser issues |
+
+- WET contains garbage → LLM problem (bad model, bad prompt, timeout)
+- WET OK but DRY has failures → Parser problem (regex, JSON malformed)
+- DRY OK but report bad → Report generation problem (template)
+
+### Output
+
+The report directory contains:
+
+```
+reports/{target}_{timestamp}/
+├── final_report.md              # Full markdown report
+├── validated_findings.json      # All findings with PoC
+├── engagement_data.json         # Complete engagement data
+├── report.html                  # Standalone HTML report
+├── attack_chains.json           # Multi-step attack chains
+├── recon/                       # Reconnaissance data
+├── dastysast/                   # DASTySAST analysis per URL
+├── specialists/                 # Specialist results (wet/dry/results)
+└── poc_enrichment/              # PoC enrichment (wet/dry)
+```
+
+---
+
 ## Pipeline Flow Example
 
 ```
@@ -193,7 +238,13 @@ Phase 5 (Validation):
   - 2 VALIDATED_FALSE_POSITIVE
   - 1 MANUAL_REVIEW_RECOMMENDED
 
-Final Report: 10 confirmed vulnerabilities
+Phase 6 (Reporting):
+  - 10 validated findings grouped into 4 types
+  - Batch PoC enrichment: 4 LLM calls (1 per type)
+  - Technical assessment + executive summary generated
+  - Output: Markdown, HTML, and JSON reports
+
+Final Report: 10 confirmed vulnerabilities with full PoC
 ```
 
 ---

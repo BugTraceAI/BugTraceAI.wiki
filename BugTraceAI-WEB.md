@@ -79,6 +79,8 @@ When connected to a CLI API server:
 - **Monitor progress**: Real-time progress bars, phase indicators, and active agent display
 - **View findings**: Browse discovered vulnerabilities with severity and evidence
 - **Download reports**: HTML, JSON, and Markdown reports
+- **Real-time scan dashboard**: Pipeline bar showing current phase with progress, agent activity pills with finding count badges, and collapsible findings accordion
+- **Responsive layout**: The scan dashboard adapts to screen width with a two-row layout that wraps agent pills on narrow screens
 
 See [[Real-time Scan Monitoring]] for details.
 
@@ -88,6 +90,9 @@ See [[Real-time Scan Monitoring]] for details.
 - Filter and sort findings by severity, type, and validation status
 - View detailed finding evidence including payloads and screenshots
 - Export reports in multiple formats
+- **Sortable columns**: Both Findings and Detections tabs have clickable column headers for sorting
+- **Tiebreaker sorting**: When values are identical, sorts by name/type as secondary key
+- **Finding Name display**: Shows vulnerability type when no title is available
 
 ---
 
@@ -114,9 +119,12 @@ See [[Dual Database System]] for the complete data architecture.
 
 ```bash
 cd BugTraceAI-WEB
-./dockerizer.sh
+docker compose up -d
 # Frontend: http://localhost:6869
+# CLI API proxied via /cli-api/ (no CORS issues)
 ```
+
+The Nginx configuration includes a reverse proxy that routes `/cli-api/` requests to the CLI FastAPI server, including WebSocket upgrade for real-time scan events. This eliminates CORS issues in Docker deployments.
 
 ### Development Mode
 

@@ -31,11 +31,11 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 | Page | Description |
 |------|-------------|
 | [[BugTraceAI-CLI]] | The autonomous scanning engine overview |
-| [[Scanning Pipeline]] | Five-phase scanning pipeline from discovery to validation |
+| [[Scanning Pipeline]] | Six-phase scanning pipeline from discovery to reporting |
 | [[Specialist Agents]] | Exploitation agents for XSS, SQLi, SSRF, IDOR, and more |
 | [[Queue and Event System]] | Per-specialist queues, deduplication, and event bus |
 | [[Validation System]] | CDP browser validation and Vision AI screenshot analysis |
-| [[Report Generation]] | HTML, JSON, and Markdown report output |
+| [[Report Generation]] | HTML, JSON, and Markdown report output with PoC enrichment |
 | [[Configuration]] | Runtime settings, model selection, and safe mode |
 
 ### BugTraceAI-WEB (Dashboard)
@@ -73,6 +73,10 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 | [BugTraceAI-CLI](https://github.com/BugTraceAI/BugTraceAI-CLI) | Autonomous scanner | Python + Go + Playwright |
 | [BugTraceAI-WEB](https://github.com/BugTraceAI/BugTraceAI-WEB) | Dashboard frontend + backend | React + Express + PostgreSQL |
 | [BugTraceAI-Launcher](https://github.com/BugTraceAI/BugTraceAI-Launcher) | Docker deployment | Bash + Docker Compose |
+
+## Demo Report
+
+Download a [sample scan report](https://github.com/BugTraceAI/BugTraceAI/releases/download/demo-report/BugTraceAI-Demo-Report.zip) to see what BugTraceAI produces -- 50 findings (39 confirmed) from a scan of our vulnerable practice app [BugStore](https://bugstore.bugtraceai.com/).
 
 ---
 

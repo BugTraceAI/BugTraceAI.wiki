@@ -78,6 +78,38 @@ The `log` event type provides a running log of scan activity, useful for underst
 
 ---
 
+## Scan Dashboard UI
+
+The scan monitor renders a dedicated dashboard with several visual components arranged in a responsive layout.
+
+### Pipeline Bar
+
+Displayed at the top of the scan view, the pipeline bar shows all six pipeline phases as a horizontal progress indicator. The current active phase is highlighted, and completed phases are marked. This gives an immediate at-a-glance view of how far the scan has progressed.
+
+### Metrics Bar
+
+Below the pipeline bar, a metrics row shows key counters:
+- **URLs Discovered**: Total URLs found during the discovery phase
+- **URLs Analyzed**: Number of URLs that have been processed through analysis
+
+### Agent Pills
+
+During the exploitation phase, active specialist agents are displayed as pill-shaped badges. Each pill shows the agent name and a **red badge with pulse animation** indicating the number of findings that agent has discovered so far. Agent pills wrap naturally to multiple rows on narrow screens, ensuring the layout remains usable on smaller viewports.
+
+### Findings Toggle
+
+A collapsible accordion button allows users to expand or collapse the findings list. When expanded, findings are grouped by severity (Critical, High, Medium, Low) and displayed inline. This keeps the dashboard clean by default while providing immediate access to results when needed.
+
+### Responsive Layout
+
+The dashboard uses a **two-row responsive layout**:
+- **Top row**: Pipeline progress bar (full width)
+- **Bottom row**: Metrics counters + agent activity pills + findings toggle button
+
+On wider screens the bottom row displays all elements in a single line. On narrower screens, elements wrap gracefully -- agent pills flow to additional rows and the findings toggle remains accessible.
+
+---
+
 ## WebSocket Connection
 
 ### Connection Lifecycle

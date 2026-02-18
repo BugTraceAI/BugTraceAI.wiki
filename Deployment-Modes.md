@@ -40,7 +40,7 @@ Deploys both WEB and CLI, automatically configures the connection between them, 
 ### Auto-Configuration
 
 The Launcher automatically sets:
-- `VITE_CLI_API_URL=http://localhost:8000` on the WEB frontend
+- `VITE_CLI_API_URL=/cli-api` on the WEB frontend (proxied through Nginx)
 - CORS headers on the CLI to allow requests from the WEB origin
 - Docker networking for inter-container communication
 - PostgreSQL credentials and database initialization
@@ -56,6 +56,8 @@ User --> WEB Dashboard (:6869)
              |
              +-- HTTP --> WEB Backend (:3001) --> PostgreSQL
 ```
+
+In Docker deployments, the WEB frontend's Nginx reverse proxy routes `/cli-api/` to the CLI FastAPI server. This eliminates CORS issues and simplifies networking.
 
 ### Best For
 

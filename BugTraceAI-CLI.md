@@ -48,6 +48,7 @@ The CLI operates in two modes:
 |           |  Phase 3: Consolidate |                            |
 |           |  Phase 4: Exploitation|                            |
 |           |  Phase 5: Validation  |                            |
+|           |  Phase 6: Reporting   |                            |
 |           +-----------+-----------+                            |
 |                       |                                        |
 |    +------------------+------------------+                     |
@@ -116,11 +117,11 @@ The CLI documentation is organized into the following sub-pages:
 
 | Page | Description |
 |------|-------------|
-| [[Scanning Pipeline]] | The five-phase scanning pipeline from discovery to validation |
+| [[Scanning Pipeline]] | The six-phase scanning pipeline from discovery to reporting |
 | [[Specialist Agents]] | Individual exploitation agents for each vulnerability class |
 | [[Queue and Event System]] | Per-specialist task queues, deduplication, and the event bus |
 | [[Validation System]] | CDP browser validation and Vision AI screenshot analysis |
-| [[Report Generation]] | HTML, JSON, and Markdown report generation |
+| [[Report Generation]] | HTML, JSON, and Markdown report generation with PoC enrichment |
 | [[Configuration]] | Runtime settings, model selection, safe mode, and API keys |
 
 ---

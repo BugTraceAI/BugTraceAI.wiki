@@ -166,6 +166,35 @@ This endpoint serves:
 - Response captures
 - Evidence artifacts
 
+### PoC Enrichment Files
+
+Each scan also generates PoC enrichment traceability files:
+
+```http
+GET /api/scans/{id}/files/poc_enrichment/wet/sqli_wet.json   # Raw LLM response
+GET /api/scans/{id}/files/poc_enrichment/dry/sqli_dry.json   # Parsed PoC data
+```
+
+---
+
+## PoC Enrichment
+
+After validation, the reporting phase enriches confirmed findings with detailed Proof of Concept data using batch LLM calls.
+
+### How It Works
+
+1. **Grouping**: Validated findings are grouped by vulnerability type (SQLi, XSS, LFI, etc.)
+2. **Batch enrichment**: One LLM call per vulnerability type generates PoC details for all findings in that group. This is far more efficient than calling the LLM once per finding.
+3. **WET/DRY traceability**: Each batch call saves both the raw LLM response (WET) and the parsed structured output (DRY) as separate files. This makes it easy to diagnose whether issues originate from the LLM, the parser, or the report template.
+4. **Fallback**: If a batch enrichment call fails (e.g., due to token limits or LLM errors), the system falls back to individual per-finding enrichment calls to maximize coverage.
+
+### Traceability Files
+
+| File | Content | Purpose |
+|------|---------|---------|
+| `poc_enrichment/wet/{type}_wet.json` | Raw LLM response | Debug LLM quality issues |
+| `poc_enrichment/dry/{type}_dry.json` | Parsed PoC data | Debug parser issues |
+
 ---
 
 ## Configuration

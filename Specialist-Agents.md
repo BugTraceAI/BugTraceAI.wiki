@@ -181,6 +181,26 @@ Tests for JavaScript prototype pollution.
 
 ---
 
+## Autonomous Discovery
+
+All 13 specialist agents implement **autonomous parameter discovery**. When a specialist receives a finding from the consolidation phase, it does NOT only test the hinted parameter. Instead:
+
+1. Receives the URL as a "signal"
+2. Fetches the page HTML with a browser
+3. Extracts ALL parameters: URL query params + HTML form fields + JavaScript variables
+4. Tests EVERY discovered parameter with its full payload arsenal
+
+This means specialists can find vulnerabilities in parameters that the analysis phase never saw. For example, the XSS specialist may receive a hint about `?category=` but discover and exploit XSS in a `searchTerm` form field.
+
+Each specialist implements a `_discover_{type}_params()` method with vulnerability-specific logic:
+- **SQLiAgent**: Includes CSRF tokens (may have SQLi in token validation)
+- **IDORAgent**: Extracts path segments (`/users/123` → `user_id: "123"`) and UUIDs
+- **XXEAgent**: Discovers XML upload endpoints and multipart forms
+- **JWTAgent**: Searches for JWT patterns in URL, body, cookies, and localStorage
+- **PrototypePollutionAgent**: Probes JSON POST acceptance on endpoints
+
+---
+
 ## Finding Output
 
 Each specialist produces findings with a consistent structure:
