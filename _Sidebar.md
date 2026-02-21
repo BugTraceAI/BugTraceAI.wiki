@@ -31,6 +31,12 @@
 
 ---
 
+**BugStore**
+
+* [[BugStore]]
+
+---
+
 **BugTraceAI-WEB**
 
 * [[BugTraceAI-WEB]]

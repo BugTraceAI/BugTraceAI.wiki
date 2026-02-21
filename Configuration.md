@@ -38,6 +38,36 @@ Only the fields included in the PATCH request are updated. All other settings re
 | `EARLY_EXIT_ON_FINDING` | boolean | `false` | Stop the scan after the first confirmed finding |
 | `STOP_ON_CRITICAL` | boolean | `false` | Stop the scan when a CRITICAL severity finding is confirmed |
 
+### Circuit Breaker
+
+The circuit breaker automatically pauses scanning when the target becomes unresponsive, preventing wasted API calls and protecting the target.
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `DAST_CONSECUTIVE_TIMEOUT_LIMIT` | integer | `5` | Pause after this many consecutive request timeouts |
+| `DAST_TIMEOUT_PERCENT_LIMIT` | integer | `50` | Pause if the percentage of timed-out requests exceeds this threshold |
+| `DAST_ANALYSIS_TIMEOUT` | integer | `30` | Timeout in seconds for individual DAST analysis requests |
+
+When the circuit breaker triggers, all active specialist agents are paused and a `circuit_breaker` event is emitted to connected WEB dashboards. The scan can be resumed once the target recovers.
+
+### URL Pattern Deduplication
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `URL_PATTERN_DEDUP` | boolean | `true` | Deduplicate URLs that follow similar patterns (e.g., `/products/1` and `/products/2`) |
+
+When enabled, only structurally unique URL patterns are forwarded to specialist agents, reducing redundant testing without sacrificing coverage.
+
+### Authenticated Scanning
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `auth_token` | string | `null` | Pre-existing auth token (Level 1) -- injected directly into all agent requests |
+| `auth.login_url` | string | `null` | Login endpoint URL (Level 2) |
+| `auth.credentials` | object | `null` | Username/password for automatic login (Level 2) |
+
+Level 1 injects the token as-is. Level 2 posts credentials to the login URL, extracts JWT from the response, and injects it into all subsequent requests. See [[Scanning Pipeline]] for details.
+
 ### SAFE_MODE
 
 When `SAFE_MODE` is enabled:
@@ -211,7 +241,9 @@ reporting:
   "EARLY_EXIT_ON_FINDING": false,
   "STOP_ON_CRITICAL": true,
   "REPORT_ONLY_VALIDATED": true,
-  "HEADLESS_BROWSER": true
+  "HEADLESS_BROWSER": true,
+  "DAST_CONSECUTIVE_TIMEOUT_LIMIT": 3,
+  "DAST_TIMEOUT_PERCENT_LIMIT": 30
 }
 ```
 
@@ -225,7 +257,27 @@ reporting:
   "EARLY_EXIT_ON_FINDING": false,
   "STOP_ON_CRITICAL": false,
   "REPORT_ONLY_VALIDATED": false,
-  "HEADLESS_BROWSER": true
+  "HEADLESS_BROWSER": true,
+  "DAST_CONSECUTIVE_TIMEOUT_LIMIT": 10,
+  "DAST_TIMEOUT_PERCENT_LIMIT": 70
+}
+```
+
+### Authenticated Scan
+
+```json
+{
+  "SAFE_MODE": false,
+  "MAX_DEPTH": 3,
+  "MAX_URLS": 500,
+  "HEADLESS_BROWSER": true,
+  "auth": {
+    "login_url": "https://target.com/api/auth/login",
+    "credentials": {
+      "username": "testuser",
+      "password": "testpass"
+    }
+  }
 }
 ```
 

@@ -92,6 +92,10 @@ The analysis phase uses multiple AI "personas" that evaluate findings from diffe
 | JWT Attacks | `jwt_specialist` |
 | Open Redirect | `redirect_specialist` |
 | Prototype Pollution | `prototype_specialist` |
+| CSTI (Client-Side Template Injection) | `csti_specialist` |
+| Mass Assignment | `mass_assignment_specialist` |
+| Header Injection | `header_injection_specialist` |
+| Broken Access Control | `bac_specialist` |
 
 See [[Queue and Event System]] for details on queue management.
 
@@ -205,6 +209,63 @@ reports/{target}_{timestamp}/
 ├── specialists/                 # Specialist results (wet/dry/results)
 └── poc_enrichment/              # PoC enrichment (wet/dry)
 ```
+
+---
+
+## Circuit Breaker
+
+The scanning pipeline includes a **circuit breaker** mechanism that protects the target from being overwhelmed and prevents wasted scan time when a target becomes unresponsive.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `DAST_CONSECUTIVE_TIMEOUT_LIMIT` | `5` | Auto-pause after this many consecutive timeouts |
+| `DAST_TIMEOUT_PERCENT_LIMIT` | `50` | Auto-pause if timeout percentage exceeds this threshold |
+
+When triggered, the circuit breaker pauses all active specialist agents and emits an event to connected WEB dashboards. Scanning can be resumed manually once the target recovers.
+
+---
+
+## Authenticated Scanning
+
+BugTraceAI supports two levels of authenticated scanning to test endpoints that require authentication:
+
+### Level 1: Token Injection
+
+Provide a pre-existing token (JWT, session cookie, API key) directly:
+
+```json
+{
+  "target_url": "https://example.com",
+  "auth_token": "Bearer eyJhbGciOiJIUzI1NiIs..."
+}
+```
+
+The token is injected into all HTTP requests made by specialist agents via the `Authorization` header.
+
+### Level 2: Automatic Login
+
+Provide login credentials and BugTraceAI will authenticate automatically:
+
+```json
+{
+  "target_url": "https://example.com",
+  "auth": {
+    "login_url": "https://example.com/api/auth/login",
+    "credentials": {
+      "username": "testuser",
+      "password": "testpass"
+    }
+  }
+}
+```
+
+The CLI posts to the login URL, extracts JWT tokens from the response, and injects them into all subsequent agent requests. Discovered tokens are also passed to the JWT specialist for security testing (algorithm confusion, weak secrets, claim manipulation).
+
+---
+
+## URL Pattern Deduplication
+
+During the consolidation phase, the pipeline deduplicates URLs that follow similar patterns (e.g., `/products/1`, `/products/2`, `/products/3`) to avoid redundant testing. This reduces scan time without sacrificing coverage -- only structurally unique URL patterns are forwarded to specialist agents.
 
 ---
 

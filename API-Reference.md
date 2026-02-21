@@ -43,9 +43,18 @@ Content-Type: application/json
   "id": "scan_abc123",
   "status": "QUEUED",
   "target_url": "https://example.com",
+  "origin": "web",
   "created_at": "2026-02-10T14:30:00Z"
 }
 ```
+
+The `origin` field indicates where the scan was launched from:
+
+| Value | Meaning |
+|-------|---------|
+| `"cli"` | Scan launched from the CLI directly |
+| `"web"` | Scan launched from the WEB dashboard |
+| `"unknown"` | Origin could not be determined |
 
 ### List Scans
 
@@ -153,6 +162,18 @@ GET /api/scans/{id}/report/{format}
 | `html` | `text/html` | Interactive HTML viewer with filtering and sorting |
 | `json` | `application/json` | Machine-readable structured data |
 | `markdown` | `text/markdown` | Human-readable Markdown document |
+
+### Download Report as ZIP
+
+```http
+GET /api/scans/{id}/report-zip
+```
+
+**Response**: Binary ZIP file containing the complete report directory (final report, validated findings, specialist results, reconnaissance data, PoC enrichment, and all evidence files).
+
+```bash
+curl -o report.zip http://localhost:8000/api/scans/{id}/report-zip
+```
 
 ### Get Report Files
 

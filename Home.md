@@ -38,6 +38,12 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 | [[Report Generation]] | HTML, JSON, and Markdown report output with PoC enrichment |
 | [[Configuration]] | Runtime settings, model selection, and safe mode |
 
+### BugStore (Practice Target)
+
+| Page | Description |
+|------|-------------|
+| [[BugStore]] | Deliberately vulnerable e-commerce app for scanning practice |
+
 ### BugTraceAI-WEB (Dashboard)
 
 | Page | Description |
@@ -74,9 +80,11 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 | [BugTraceAI-WEB](https://github.com/BugTraceAI/BugTraceAI-WEB) | Dashboard frontend + backend | React + Express + PostgreSQL |
 | [BugTraceAI-Launcher](https://github.com/BugTraceAI/BugTraceAI-Launcher) | Docker deployment | Bash + Docker Compose |
 
-## Demo Report
+## Demo
 
-Download a [sample scan report](https://github.com/BugTraceAI/BugTraceAI/releases/download/demo-report/BugTraceAI-Demo-Report.zip) to see what BugTraceAI produces -- 50 findings (39 confirmed) from a scan of our vulnerable practice app [BugStore](https://bugstore.bugtraceai.com/).
+**[Live Demo](https://demo.bugtraceai.com/bugtraceai)** -- Try BugTraceAI in your browser without installing anything.
+
+Download a [sample scan report](https://github.com/BugTraceAI/BugTraceAI/releases/download/demo-report/BugTraceAI-Demo-Report.zip) to see what BugTraceAI produces -- 145 findings (43 validated) from a scan of our vulnerable practice app [[BugStore]].
 
 ---
 

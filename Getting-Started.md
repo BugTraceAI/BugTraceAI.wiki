@@ -29,6 +29,12 @@ OpenRouter provides access to multiple AI models (Gemini, Claude, GPT) through a
 
 ---
 
+## Try the Live Demo
+
+Not ready to install? **[Try the live demo](https://demo.bugtraceai.com/bugtraceai)** to explore BugTraceAI's interface and see real scan results without installing anything.
+
+---
+
 ## Quick Start (Recommended)
 
 The fastest way to get BugTraceAI running is via the Launcher:
@@ -294,6 +300,35 @@ If running Docker Desktop, increase memory in Settings > Resources.
 
 ---
 
+## Authenticated Scanning
+
+BugTraceAI can scan authenticated endpoints by providing credentials or tokens:
+
+```bash
+# Level 1: Inject a pre-existing token
+curl -X POST http://localhost:8000/api/scans \
+  -H "Content-Type: application/json" \
+  -d '{
+    "target_url": "https://your-test-target.com",
+    "auth_token": "Bearer eyJhbGciOiJIUzI1NiIs..."
+  }'
+
+# Level 2: Automatic login flow
+curl -X POST http://localhost:8000/api/scans \
+  -H "Content-Type: application/json" \
+  -d '{
+    "target_url": "https://your-test-target.com",
+    "auth": {
+      "login_url": "https://your-test-target.com/api/auth/login",
+      "credentials": {"username": "testuser", "password": "testpass"}
+    }
+  }'
+```
+
+See [[Configuration]] for full authenticated scanning options.
+
+---
+
 ## Next Steps
 
 After your first scan:
@@ -303,6 +338,7 @@ After your first scan:
 - [[Security Toolkit]] -- Explore the 20+ analysis tools
 - [[Report Generation]] -- Export and share reports
 - [[API Reference]] -- Integrate with your tools and pipelines
+- [[BugStore]] -- Practice scanning against a deliberately vulnerable app
 
 ---
 

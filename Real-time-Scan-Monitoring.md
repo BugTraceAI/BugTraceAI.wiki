@@ -165,12 +165,36 @@ The scans list page shows all scans with their current status, updated in real t
 
 ---
 
+## Mobile Dashboard
+
+BugTraceAI-WEB includes a dedicated mobile-optimized dashboard accessible at the `/mobile` route. On small screens, the main dashboard automatically redirects to this view.
+
+The mobile dashboard provides:
+- **Scan progress** and phase tracking in a compact layout
+- **Findings count** with severity breakdown
+- **Scan configuration** fields (max_depth, max_urls) accessible on mobile
+- **Version display** showing both WEB and CLI versions
+
+---
+
+## Configuration Viewer
+
+The WEB dashboard includes a configuration viewer that displays and allows modification of CLI settings, including:
+- Scanning settings (MAX_DEPTH, MAX_URLS, SAFE_MODE)
+- Circuit breaker thresholds (DAST_CONSECUTIVE_TIMEOUT_LIMIT, DAST_TIMEOUT_PERCENT_LIMIT)
+- URL pattern deduplication toggle
+- DAST analysis timeout settings
+- AI model selection
+
+---
+
 ## Interaction with Reports
 
 After a scan completes, the monitor transitions to the report view where users can:
 - Browse all confirmed findings
 - View detailed evidence for each finding
-- Download reports in HTML, JSON, or Markdown format
+- **Download the complete report as a ZIP** via the server-side endpoint (includes all artifacts: markdown, JSON, HTML, specialist results, PoC enrichment, and reconnaissance data)
+- Download individual reports in HTML, JSON, or Markdown format
 - Filter findings by severity, type, or validation status
 
 See [[Report Generation]] for report format details.

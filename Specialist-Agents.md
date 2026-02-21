@@ -179,11 +179,66 @@ Tests for JavaScript prototype pollution.
 | Client-side | DOM-based prototype pollution |
 | Gadget chains | Known prototype pollution gadgets |
 
+### CSTI Specialist
+
+**Queue**: `csti_specialist`
+**Fuzzers**: AI Agent (Python)
+
+Tests for client-side template injection in JavaScript frameworks.
+
+| Capability | Description |
+|-----------|-------------|
+| Angular | Expression injection in Angular templates |
+| Vue.js | Template interpolation attacks |
+| React | Unsafe rendering via dangerouslySetInnerHTML |
+| Framework detection | Automatic JavaScript framework identification |
+
+### Mass Assignment Specialist
+
+**Queue**: `mass_assignment_specialist`
+**Fuzzers**: AI Agent (Python)
+
+Tests for mass assignment / parameter binding vulnerabilities.
+
+| Capability | Description |
+|-----------|-------------|
+| Role escalation | Inject `role`, `is_admin`, `permissions` fields |
+| Price manipulation | Modify `price`, `total`, `amount` fields |
+| Profile tampering | Add unexpected fields to profile/user update endpoints |
+| Privilege fields | Tests a curated list of commonly exploitable fields |
+
+### Header Injection Specialist
+
+**Queue**: `header_injection_specialist`
+**Fuzzers**: AI Agent (Python)
+
+Tests for HTTP header injection vulnerabilities.
+
+| Capability | Description |
+|-----------|-------------|
+| Response splitting | CRLF injection in HTTP headers |
+| Host header attacks | Host header manipulation for cache poisoning |
+| Header override | X-Forwarded-For, X-Original-URL abuse |
+
+### BAC Detection Specialist
+
+**Queue**: `bac_specialist`
+**Fuzzers**: AI Agent (Python)
+
+Tests for broken access control vulnerabilities.
+
+| Capability | Description |
+|-----------|-------------|
+| Horizontal privilege | Access resources belonging to other users |
+| Vertical privilege | Access admin/higher-privilege endpoints as regular user |
+| Method tampering | HTTP method override (GET vs POST vs PUT) |
+| Path traversal | URL path manipulation to bypass access controls |
+
 ---
 
 ## Autonomous Discovery
 
-All 13 specialist agents implement **autonomous parameter discovery**. When a specialist receives a finding from the consolidation phase, it does NOT only test the hinted parameter. Instead:
+All 14 specialist agents implement **autonomous parameter discovery**. When a specialist receives a finding from the consolidation phase, it does NOT only test the hinted parameter. Instead:
 
 1. Receives the URL as a "signal"
 2. Fetches the page HTML with a browser

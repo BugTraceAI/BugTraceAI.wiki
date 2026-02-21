@@ -147,8 +147,21 @@ Key design decisions:
 - PostgreSQL in the WEB stores only WEB-local data (chat history, tool settings, AI analysis reports)
 - The databases work **autonomously OR together** -- they are not required to be co-located
 - Multiple WEB instances can connect to a single CLI API server over the network
+- The `origin` field tracks where each scan was launched (`"cli"`, `"web"`, or `"unknown"`). The system defaults to `"unknown"` rather than guessing -- it is better to not know than to lie about data provenance.
 
 See [[Dual Database System]] for full details.
+
+---
+
+## Infrastructure Features
+
+### Server-Side ZIP Generation
+
+The CLI API can generate complete report archives server-side via `GET /api/scans/{id}/report-zip`. This includes all report artifacts (markdown, JSON, HTML, specialist results, PoC enrichment, reconnaissance data) in a single download, replacing the need for client-side file assembly.
+
+### Circuit Breaker
+
+The scanning pipeline includes a circuit breaker that automatically pauses all agents when the target becomes unresponsive (consecutive timeouts or high timeout percentage). This prevents wasted API calls and protects the target from being overwhelmed. See [[Configuration]] for threshold settings.
 
 ---
 
