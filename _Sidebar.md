@@ -49,6 +49,7 @@
 
 * [[BugTraceAI-Launcher]]
   * [[Deployment Modes]]
+  * [[AI Assistant Integration]]
 
 ---
 

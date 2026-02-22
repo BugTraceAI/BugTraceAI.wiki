@@ -6,17 +6,18 @@ The [[BugTraceAI-Launcher]] supports three deployment modes, each targeting diff
 
 ## Mode Comparison
 
-| Feature | Full Platform | Standalone WEB | Standalone CLI |
-|---------|:------------:|:--------------:|:--------------:|
-| WEB Dashboard | Yes | Yes | No |
-| CLI Scanner | Yes | No | Yes |
-| Real-time Monitoring | Yes | No | N/A |
-| Security Toolkit (20+ tools) | Yes | Yes | No |
-| Active Scanning | Yes | No | Yes |
-| REST API | Yes | No | Yes |
-| PostgreSQL | Yes | Yes | No |
-| CI/CD Integration | Yes | No | Yes |
-| Auto-connected | Yes | N/A | N/A |
+| Feature | Full Platform | Standalone WEB | Standalone CLI | CLI + AI Assistant |
+|---------|:------------:|:--------------:|:--------------:|:------------------:|
+| WEB Dashboard | Yes | Yes | No | No |
+| CLI Scanner | Yes | No | Yes | Yes |
+| MCP for AI Assistants | No | No | No | Yes |
+| Real-time Monitoring | Yes | No | N/A | Via AI chat |
+| Security Toolkit (20+ tools) | Yes | Yes | No | No |
+| Active Scanning | Yes | No | Yes | Yes |
+| REST API | Yes | No | Yes | Yes |
+| PostgreSQL | Yes | Yes | No | No |
+| CI/CD Integration | Yes | No | Yes | Yes |
+| Auto-connected | Yes | N/A | N/A | N/A |
 
 ---
 
@@ -163,15 +164,75 @@ curl http://localhost:8000/api/scans/{id}/report/json > report.json
 
 ---
 
+## CLI + AI Assistant
+
+**Command**: `./launcher.sh` then select "CLI + AI Assistant"
+
+### Description
+
+Deploys the CLI scanning engine together with an MCP (Model Context Protocol) server. This mode is designed for users who want to control BugTraceAI from an AI assistant like [OpenClaw](https://openclaw.com), Claude Code, Cursor, or any MCP-compatible client.
+
+### Services
+
+| Service | Port | Container | Description |
+|---------|------|-----------|-------------|
+| CLI FastAPI | 8000 | `bugtrace_api` | Scanning engine and REST API |
+| MCP Server | 8001 | `bugtrace_mcp` | SSE transport for AI assistants |
+
+### What You Get
+
+- Complete autonomous scanning engine
+- REST API for scan management
+- **MCP tools accessible from AI assistants** (start scans, check status, get findings, export reports)
+- All specialist agents and Go fuzzers
+- Browser-based validation (Playwright)
+- Report generation (HTML, JSON, Markdown)
+- SQLite persistence
+
+### What You Do NOT Get
+
+- No graphical dashboard
+- No security toolkit tools
+- No PostgreSQL
+
+### MCP Configuration
+
+After deployment, add BugTraceAI to your AI assistant's MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "bugtraceai": {
+      "baseUrl": "http://localhost:8001/sse",
+      "description": "BugTraceAI Security Scanner"
+    }
+  }
+}
+```
+
+### Best For
+
+- **AI-driven security testing** via Telegram (OpenClaw), terminal (Claude Code), or IDE (Cursor)
+- Users who prefer chat-based interfaces over dashboards
+- Automated scanning controlled by AI agents
+- Integration with AI workflows and assistants
+
+See [[AI Assistant Integration]] for full setup instructions and available MCP tools.
+
+---
+
 ## Choosing a Mode
 
 ```
 Do you need a graphical dashboard?
   |
-  +-- No --> Do you need active scanning?
+  +-- No --> Do you want AI assistant control?
   |            |
-  |            +-- Yes --> Standalone CLI
-  |            +-- No  --> (You may not need BugTraceAI)
+  |            +-- Yes --> CLI + AI Assistant
+  |            +-- No  --> Do you need active scanning?
+  |                          |
+  |                          +-- Yes --> Standalone CLI
+  |                          +-- No  --> (You may not need BugTraceAI)
   |
   +-- Yes --> Do you need active scanning?
                |

@@ -207,13 +207,16 @@ See [[Configuration]] for all available settings.
 
 ## Deployment Modes
 
-The Launcher supports three deployment modes:
+The Launcher supports four deployment modes:
 
 | Mode | What You Get | Command |
 |------|-------------|---------|
 | **Full Platform** | WEB + CLI, auto-connected | `./launcher.sh` (select Full) |
 | **Standalone WEB** | Dashboard and toolkit only | `./launcher.sh` (select WEB) |
 | **Standalone CLI** | Headless API scanner | `./launcher.sh` (select CLI) |
+| **CLI + AI Assistant** | Scanner + MCP for AI control | `./launcher.sh` (select CLI + AI) |
+
+The **CLI + AI Assistant** mode is ideal for users who want to control scans from [OpenClaw](https://openclaw.com), Claude Code, Cursor, or any MCP-compatible AI assistant. See [[AI Assistant Integration]] for details.
 
 See [[Deployment Modes]] for detailed comparisons.
 
@@ -337,6 +340,7 @@ After your first scan:
 - [[Configuration]] -- Customize scanning behavior
 - [[Security Toolkit]] -- Explore the 20+ analysis tools
 - [[Report Generation]] -- Export and share reports
+- [[AI Assistant Integration]] -- Control scans from OpenClaw, Claude Code, or any MCP client
 - [[API Reference]] -- Integrate with your tools and pipelines
 - [[BugStore]] -- Practice scanning against a deliberately vulnerable app
 
