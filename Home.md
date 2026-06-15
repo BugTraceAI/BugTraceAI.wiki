@@ -71,6 +71,16 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 
 ---
 
+## Latest Release Highlights
+
+| Component | Version | Highlights |
+|-----------|---------|------------|
+| **BugTraceAI-CLI** | `v3.5.7-beta` | YAML auth configs with TOTP/2FA, resumable scans, model evaluation script, scan lifecycle reliability improvements |
+| **BugTraceAI-WEB** | `v0.8.6.1-beta` | API Discovery persistence, YAML auth upload, scan resume controls, WebSec Agent web browsing toggle, improved CLI configuration tab |
+| **BugTraceAI-Launcher** | `v2.5.2` | Optional AI-assisted installer, robust terminal prompts, macOS/Apple Silicon deployment improvements |
+
+---
+
 ## Repositories
 
 | Repository | Purpose | Tech Stack |
