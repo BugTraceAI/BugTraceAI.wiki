@@ -4,7 +4,7 @@
 
 BugTraceAI is an opensource, self-hosted security platform that combines autonomous AI agents with real exploitation tools to discover, analyze, exploit, and validate vulnerabilities -- independently and without human intervention. Built for pentesters, security teams, bug bounty hunters, and CI/CD pipelines.
 
-**Author**: Albert C ([@yz9yt](https://github.com/yz9yt)) | **License**: MIT | **Website**: [github.com/BugTraceAI](https://github.com/BugTraceAI)
+**Author**: Albert C ([@yz9yt](https://github.com/yz9yt)) | **License**: AGPL-3.0 | **Website**: [github.com/BugTraceAI](https://github.com/BugTraceAI)
 
 ---
 
@@ -64,7 +64,7 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 ## Core Principles
 
 1. **Privacy First** -- Your data stays on your infrastructure. No telemetry, no tracking, no accounts required.
-2. **Opensource Always** -- MIT licensed. Every line of code, every AI prompt, every algorithm is public and auditable.
+2. **Opensource Always** -- AGPL-3.0 licensed. Every line of code, every AI prompt, every algorithm is public and auditable.
 3. **Self-Hosted by Design** -- Not a SaaS. Not a cloud service. Software you download, run, and control.
 4. **Modular Architecture** -- Use CLI alone, WEB alone, or both together. No forced dependencies.
 5. **No Vendor Lock-In** -- Standard formats (JSON, SQL, Markdown), standard protocols (HTTP, WebSocket), easy migration.
