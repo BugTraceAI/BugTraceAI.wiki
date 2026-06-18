@@ -92,12 +92,6 @@ GET /api/scans/{id}/status
 }
 ```
 
-### Start a Scan
-
-```http
-POST /api/scans/{id}/start
-```
-
 ### Stop a Scan
 
 ```http
@@ -170,11 +164,6 @@ GET /api/scans/{id}/findings
 }
 ```
 
-### Get Individual Finding
-
-```http
-GET /api/scans/{id}/findings/{finding_id}
-```
 
 ---
 
@@ -230,9 +219,9 @@ GET /api/config
   "SAFE_MODE": false,
   "MAX_DEPTH": 3,
   "MAX_URLS": 500,
-  "DEFAULT_MODEL": "google/gemini-2.5-flash",
-  "CODE_MODEL": "anthropic/claude-sonnet-4",
-  "ANALYSIS_MODEL": "google/gemini-2.5-pro",
+  "DEFAULT_MODEL": "qwen/qwen3-coder",
+  "CODE_MODEL": "qwen/qwen3-coder",
+  "ANALYSIS_MODEL": "qwen/qwen3-coder",
   "HEADLESS_BROWSER": true,
   "EARLY_EXIT_ON_FINDING": false,
   "STOP_ON_CRITICAL": false,
@@ -264,7 +253,7 @@ See [[Configuration]] for details on all configuration options.
 ### Get Scan Metrics
 
 ```http
-GET /api/scans/{id}/metrics
+GET /api/scans/{id}/detailed-metrics
 ```
 
 Returns performance metrics for a specific scan including depth reached, URLs processed, throughput, and per-agent statistics.
@@ -285,8 +274,8 @@ In addition to REST, the CLI provides WebSocket endpoints for real-time event st
 
 | Endpoint | Purpose |
 |----------|---------|
-| `/ws/scans/{id}` | Per-scan real-time events |
-| `/ws/global` | Global events across all scans |
+| `/api/ws/scans/{id}` | Per-scan real-time events |
+| `/api/ws/global` | Global events across all scans |
 
 See [[WebSocket Events]] for the full event protocol.
 

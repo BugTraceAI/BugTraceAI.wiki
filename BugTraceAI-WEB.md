@@ -54,11 +54,11 @@ The frontend connects to:
 |-----------|---------|---------|
 | **React** | 18 | Component-based UI framework |
 | **TypeScript** | -- | Type safety |
-| **Vite** | 4+ | Build tool and dev server |
+| **Vite** | 5 | Build tool and dev server |
 | **TailwindCSS** | -- | Utility-first CSS styling |
 | **Express** | -- | Backend HTTP server |
 | **Prisma** | -- | Type-safe ORM for PostgreSQL |
-| **PostgreSQL** | 15 | Persistent storage for WEB data |
+| **PostgreSQL** | 16 | Persistent storage for WEB data |
 | **Nginx** | -- | Production static file serving and reverse proxy |
 | **Docker** | -- | Containerized deployment |
 
@@ -66,7 +66,7 @@ The frontend connects to:
 
 ## Features
 
-### What's New in v0.8.6.1-beta
+### What's New in v1.0.0-beta
 
 - **API Discovery**: Kiterunner-powered endpoint discovery with wordlists, speed selector, multi-filter views, tag-based sorting, and PostgreSQL persistence.
 - **Authenticated Scanning**: Upload YAML auth configs from the scan form, including credentials and optional TOTP/2FA secrets.

@@ -220,25 +220,32 @@ Tests for HTTP header injection vulnerabilities.
 | Host header attacks | Host header manipulation for cache poisoning |
 | Header override | X-Forwarded-For, X-Original-URL abuse |
 
-### BAC Detection Specialist
+### API Security Specialist
 
-**Queue**: `bac_specialist`
+**Queue**: `api_security`
 **Fuzzers**: AI Agent (Python)
 
-Tests for broken access control vulnerabilities.
+Tests REST/GraphQL API surfaces, including broken access control (horizontal/vertical privilege, method tampering) and API-specific misconfigurations. Access-control testing is shared with the IDOR specialist; there is no separate "BAC" specialist — BAC is a reporting classification, not a dispatched agent.
 
 | Capability | Description |
 |-----------|-------------|
 | Horizontal privilege | Access resources belonging to other users |
-| Vertical privilege | Access admin/higher-privilege endpoints as regular user |
+| Vertical privilege | Access admin/higher-privilege endpoints as a regular user |
 | Method tampering | HTTP method override (GET vs POST vs PUT) |
-| Path traversal | URL path manipulation to bypass access controls |
+| API misconfig | Verbose errors, missing authz on API routes, GraphQL introspection |
+
+### File Upload Specialist
+
+**Queue**: `file_upload`
+**Fuzzers**: AI Agent (Python)
+
+Tests file-upload endpoints for unrestricted upload, content-type/extension bypasses, and path-based write primitives that can lead to RCE.
 
 ---
 
 ## Autonomous Discovery
 
-All 14 specialist agents implement **autonomous parameter discovery**. When a specialist receives a finding from the consolidation phase, it does NOT only test the hinted parameter. Instead:
+All specialist agents implement **autonomous parameter discovery**. When a specialist receives a finding from the consolidation phase, it does NOT only test the hinted parameter. Instead:
 
 1. Receives the URL as a "signal"
 2. Fetches the page HTML with a browser

@@ -103,7 +103,7 @@ python3 -m uvicorn bugtrace.api.main:app --host 0.0.0.0 --port 8000
 The server exposes:
 - REST API at `http://localhost:8000/api/`
 - Swagger docs at `http://localhost:8000/docs`
-- WebSocket at `ws://localhost:8000/ws/`
+- WebSocket at `ws://localhost:8000/api/ws/`
 
 ### As an Interactive CLI
 

@@ -84,22 +84,23 @@ The analysis phase uses multiple AI "personas" that evaluate findings from diffe
 
 ### Queue Assignment
 
-| Vulnerability Type | Specialist Queue |
+| Vulnerability Type | Specialist Key |
 |-------------------|------------------|
-| XSS (Reflected, Stored, DOM) | `xss_specialist` |
-| SQL Injection | `sqli_specialist` |
-| SSRF | `ssrf_specialist` |
-| IDOR | `idor_specialist` |
-| LFI / Path Traversal | `lfi_specialist` |
-| RCE | `rce_specialist` |
-| XXE | `xxe_specialist` |
-| JWT Attacks | `jwt_specialist` |
-| Open Redirect | `redirect_specialist` |
-| Prototype Pollution | `prototype_specialist` |
-| CSTI (Client-Side Template Injection) | `csti_specialist` |
-| Mass Assignment | `mass_assignment_specialist` |
-| Header Injection | `header_injection_specialist` |
-| Broken Access Control | `bac_specialist` |
+| XSS (Reflected, Stored, DOM) | `xss` |
+| SQL Injection | `sqli` |
+| SSRF | `ssrf` |
+| IDOR | `idor` |
+| LFI / Path Traversal | `lfi` |
+| RCE | `rce` |
+| XXE | `xxe` |
+| JWT Attacks | `jwt` |
+| Open Redirect | `openredirect` |
+| Prototype Pollution | `prototype_pollution` |
+| CSTI (Client-Side Template Injection) | `csti` |
+| Mass Assignment | `mass_assignment` |
+| Header Injection | `header_injection` |
+| API Security | `api_security` |
+| File Upload | `file_upload` |
 
 See [[Queue and Event System]] for details on queue management.
 
