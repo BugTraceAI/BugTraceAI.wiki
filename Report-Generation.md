@@ -104,7 +104,7 @@ The JSON report is designed for programmatic consumption -- CI/CD integration, c
         "payload": "<script>alert(1)</script>",
         "evidence": "...",
         "validation_status": "VALIDATED_CONFIRMED",
-        "agent": "xss_specialist",
+        "agent": "XSS",
         "discovered_at": "2026-02-10T14:35:22Z",
         "remediation": "Sanitize user input and implement Content Security Policy"
       }

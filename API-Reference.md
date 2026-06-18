@@ -87,7 +87,7 @@ GET /api/scans/{id}/status
   "phase": "exploitation",
   "progress": 65,
   "findings_count": 12,
-  "active_agents": ["xss_specialist", "sqli_specialist"],
+  "active_agents": ["XSS", "SQLi"],
   "elapsed_seconds": 342
 }
 ```
@@ -156,7 +156,7 @@ GET /api/scans/{id}/findings
       "parameter": "q",
       "payload": "<script>alert(1)</script>",
       "validation_status": "VALIDATED_CONFIRMED",
-      "agent": "xss_specialist",
+      "agent": "XSS",
       "discovered_at": "2026-02-10T14:35:22Z"
     }
   ],
