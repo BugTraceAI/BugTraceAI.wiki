@@ -207,16 +207,15 @@ See [[Configuration]] for all available settings.
 
 ## Deployment Modes
 
-The Launcher supports four deployment modes:
+The Launcher supports three deployment modes:
 
 | Mode | What You Get | Command |
 |------|-------------|---------|
 | **Full Platform** | WEB + CLI, auto-connected | `./launcher.sh` (select Full) |
 | **Standalone WEB** | Dashboard and toolkit only | `./launcher.sh` (select WEB) |
-| **Standalone CLI** | Headless API scanner | `./launcher.sh` (select CLI) |
-| **CLI + AI Assistant** | Scanner + MCP for AI control | `./launcher.sh` (select CLI + AI) |
+| **Standalone CLI** | Headless API scanner **+ MCP server** | `./launcher.sh` (select CLI) |
 
-The **CLI + AI Assistant** mode is ideal for users who want to control scans from [OpenClaw](https://openclaw.com), Claude Code, Cursor, or any MCP-compatible AI assistant. See [[AI Assistant Integration]] for details.
+There is no separate "CLI + AI Assistant" mode: the CLI deployment already starts the MCP server (`bugtrace_mcp` on port 8001) alongside the API, so any **Standalone CLI** (or **Full Platform**) install lets you control scans from [OpenClaw](https://openclaw.com), Claude Code, Cursor, or any MCP-compatible AI assistant. See [[AI Assistant Integration]] for details.
 
 See [[Deployment Modes]] for detailed comparisons.
 

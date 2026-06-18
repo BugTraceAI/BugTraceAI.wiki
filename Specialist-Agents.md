@@ -39,7 +39,7 @@ Each specialist:
 
 ### XSS Specialist
 
-**Queue**: `xss_specialist`
+**Queue**: `xss`
 **Fuzzers**: Go XSS Fuzzer + AI Agent
 
 Handles reflected, stored, and DOM-based cross-site scripting.
@@ -55,7 +55,7 @@ The Go XSS fuzzer handles high-speed payload delivery while the AI agent analyze
 
 ### SQLi Specialist
 
-**Queue**: `sqli_specialist`
+**Queue**: `sqli`
 **Fuzzers**: AI Agent (Python)
 
 Handles SQL injection across multiple database backends.
@@ -70,7 +70,7 @@ Handles SQL injection across multiple database backends.
 
 ### SSRF Specialist
 
-**Queue**: `ssrf_specialist`
+**Queue**: `ssrf`
 **Fuzzers**: Go SSRF Fuzzer + AI Agent
 
 Probes for server-side request forgery vulnerabilities.
@@ -84,7 +84,7 @@ Probes for server-side request forgery vulnerabilities.
 
 ### IDOR Specialist
 
-**Queue**: `idor_specialist`
+**Queue**: `idor`
 **Fuzzers**: Go IDOR Fuzzer + AI Agent
 
 Tests for insecure direct object reference vulnerabilities.
@@ -98,7 +98,7 @@ Tests for insecure direct object reference vulnerabilities.
 
 ### LFI Specialist
 
-**Queue**: `lfi_specialist`
+**Queue**: `lfi`
 **Fuzzers**: Go LFI Fuzzer + AI Agent
 
 Tests for local file inclusion and path traversal.
@@ -112,7 +112,7 @@ Tests for local file inclusion and path traversal.
 
 ### RCE Specialist
 
-**Queue**: `rce_specialist`
+**Queue**: `rce`
 **Fuzzers**: AI Agent (Python)
 
 Tests for remote code execution vulnerabilities.
@@ -126,7 +126,7 @@ Tests for remote code execution vulnerabilities.
 
 ### XXE Specialist
 
-**Queue**: `xxe_specialist`
+**Queue**: `xxe`
 **Fuzzers**: AI Agent (Python)
 
 Tests for XML external entity injection.
@@ -140,7 +140,7 @@ Tests for XML external entity injection.
 
 ### JWT Specialist
 
-**Queue**: `jwt_specialist`
+**Queue**: `jwt`
 **Fuzzers**: AI Agent (Python)
 
 Tests JSON Web Token security.
@@ -154,7 +154,7 @@ Tests JSON Web Token security.
 
 ### Open Redirect Specialist
 
-**Queue**: `redirect_specialist`
+**Queue**: `openredirect`
 **Fuzzers**: AI Agent (Python)
 
 Tests for open redirect vulnerabilities.
@@ -168,7 +168,7 @@ Tests for open redirect vulnerabilities.
 
 ### Prototype Pollution Specialist
 
-**Queue**: `prototype_specialist`
+**Queue**: `prototype_pollution`
 **Fuzzers**: AI Agent (Python)
 
 Tests for JavaScript prototype pollution.
@@ -181,7 +181,7 @@ Tests for JavaScript prototype pollution.
 
 ### CSTI Specialist
 
-**Queue**: `csti_specialist`
+**Queue**: `csti`
 **Fuzzers**: AI Agent (Python)
 
 Tests for client-side template injection in JavaScript frameworks.
@@ -195,7 +195,7 @@ Tests for client-side template injection in JavaScript frameworks.
 
 ### Mass Assignment Specialist
 
-**Queue**: `mass_assignment_specialist`
+**Queue**: `mass_assignment`
 **Fuzzers**: AI Agent (Python)
 
 Tests for mass assignment / parameter binding vulnerabilities.
@@ -209,7 +209,7 @@ Tests for mass assignment / parameter binding vulnerabilities.
 
 ### Header Injection Specialist
 
-**Queue**: `header_injection_specialist`
+**Queue**: `header_injection`
 **Fuzzers**: AI Agent (Python)
 
 Tests for HTTP header injection vulnerabilities.

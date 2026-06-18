@@ -170,6 +170,7 @@ The scanning pipeline includes a circuit breaker that automatically pauses all a
 | Port | Service | Protocol |
 |------|---------|----------|
 | `8000` | CLI FastAPI server | HTTP + WebSocket |
+| `8001` | CLI MCP server (`bugtrace_mcp`) | HTTP/SSE |
 | `6869` | WEB Nginx frontend | HTTP |
 | `3001` | WEB Express backend | HTTP |
 | `5432` | PostgreSQL (WEB) | TCP |

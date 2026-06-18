@@ -6,18 +6,20 @@ The [[BugTraceAI-Launcher]] supports three deployment modes, each targeting diff
 
 ## Mode Comparison
 
-| Feature | Full Platform | Standalone WEB | Standalone CLI | CLI + AI Assistant |
-|---------|:------------:|:--------------:|:--------------:|:------------------:|
-| WEB Dashboard | Yes | Yes | No | No |
-| CLI Scanner | Yes | No | Yes | Yes |
-| MCP for AI Assistants | No | No | No | Yes |
-| Real-time Monitoring | Yes | No | N/A | Via AI chat |
-| Security Toolkit (20+ tools) | Yes | Yes | No | No |
-| Active Scanning | Yes | No | Yes | Yes |
-| REST API | Yes | No | Yes | Yes |
-| PostgreSQL | Yes | Yes | No | No |
-| CI/CD Integration | Yes | No | Yes | Yes |
-| Auto-connected | Yes | N/A | N/A | N/A |
+| Feature | Full Platform | Standalone WEB | Standalone CLI |
+|---------|:------------:|:--------------:|:--------------:|
+| WEB Dashboard | Yes | Yes | No |
+| CLI Scanner | Yes | No | Yes |
+| MCP for AI Assistants | Yes | No | Yes |
+| Real-time Monitoring | Yes | No | N/A |
+| Security Toolkit (20+ tools) | Yes | Yes | No |
+| Active Scanning | Yes | No | Yes |
+| REST API | Yes | No | Yes |
+| PostgreSQL | Yes | Yes | No |
+| CI/CD Integration | Yes | No | Yes |
+| Auto-connected | Yes | N/A | N/A |
+
+> The MCP server (`bugtrace_mcp`, port 8001) ships with the CLI container, so it is available in both **Full Platform** and **Standalone CLI** — there is no separate "CLI + AI Assistant" deployment mode.
 
 ---
 
@@ -164,13 +166,13 @@ curl http://localhost:8000/api/scans/{id}/report/json > report.json
 
 ---
 
-## CLI + AI Assistant
+## AI Assistant Control (built into the CLI)
 
-**Command**: `./launcher.sh` then select "CLI + AI Assistant"
+**Command**: `./launcher.sh` then select **Standalone CLI** (or **Full Platform**) — no separate selection is needed.
 
 ### Description
 
-Deploys the CLI scanning engine together with an MCP (Model Context Protocol) server. This mode is designed for users who want to control BugTraceAI from an AI assistant like [OpenClaw](https://openclaw.com), Claude Code, Cursor, or any MCP-compatible client.
+The CLI container always starts an MCP (Model Context Protocol) server alongside the scanning engine, so every CLI deployment can be controlled from an AI assistant like [OpenClaw](https://openclaw.com), Claude Code, Cursor, or any MCP-compatible client. This is not a distinct deployment mode — it is a capability included with the CLI.
 
 ### Services
 

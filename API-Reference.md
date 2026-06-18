@@ -264,7 +264,48 @@ Returns performance metrics for a specific scan including depth reached, URLs pr
 GET /api/metrics
 ```
 
-Returns aggregate metrics across all scans.
+Returns aggregate metrics across all scans. Sub-resources expose specific subsystems:
+
+| Endpoint | Returns |
+|----------|---------|
+| `GET /api/metrics/queues` | Per-specialist queue depths and throughput |
+| `GET /api/metrics/cdp` | Chrome DevTools Protocol validation metrics |
+| `GET /api/metrics/parallelization` | Concurrency / worker utilization |
+| `GET /api/metrics/deduplication` | Finding-deduplication statistics |
+| `POST /api/metrics/reset` | Reset in-memory metrics counters |
+
+### Re-enrich a Scan
+
+```http
+POST /api/scans/{id}/re-enrich
+```
+
+Re-runs PoC/evidence enrichment over an existing scan's findings without re-scanning.
+
+---
+
+## Provider Management
+
+Manage the active LLM provider/preset used by the CLI.
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /api/providers` | List available provider presets (e.g. `openrouter`, `openrouter-v2`, `zai`) |
+| `GET /api/provider` | Get the currently active provider |
+| `GET /api/providers/{id}` | Get a specific provider preset |
+| `PUT /api/provider` | Switch the active provider |
+| `POST /api/provider/test` | Test connectivity / key for a provider |
+| `PATCH /api/provider/models` | Update the per-task model assignment |
+
+---
+
+## Health
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /health` | Liveness + status (version, provider readiness, active scans) |
+| `GET /ready` | Readiness probe |
+| `GET /` | Root info |
 
 ---
 
