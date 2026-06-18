@@ -228,13 +228,10 @@ See [[AI Assistant Integration]] for full setup instructions and available MCP t
 ```
 Do you need a graphical dashboard?
   |
-  +-- No --> Do you want AI assistant control?
+  +-- No --> Do you need active scanning?
   |            |
-  |            +-- Yes --> CLI + AI Assistant
-  |            +-- No  --> Do you need active scanning?
-  |                          |
-  |                          +-- Yes --> Standalone CLI
-  |                          +-- No  --> (You may not need BugTraceAI)
+  |            +-- Yes --> Standalone CLI   (includes the MCP server for AI-assistant control)
+  |            +-- No  --> (You may not need BugTraceAI)
   |
   +-- Yes --> Do you need active scanning?
                |
