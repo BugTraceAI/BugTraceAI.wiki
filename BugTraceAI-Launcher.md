@@ -25,7 +25,7 @@ The interactive wizard guides you through:
 6. Running health checks
 7. Displaying access URLs
 
-As of v2.8.6, the bootstrap installer can also offer the experimental **AI Setup & Repair Assistant**, which runs on DeepSeek V3 by default with an automatic fallback to Claude Haiku 4.5 (both via OpenRouter).
+As of v2.8.7, the provider selector and the **AI Setup & Repair Assistant** can both use **Anthropic** (Claude direct API, x-api-key / Messages API) in addition to OpenRouter and Z.ai. The assistant runs on DeepSeek V3 (via OpenRouter) or Claude Haiku 4.5 (Anthropic direct), selected at startup.
 
 ---
 
