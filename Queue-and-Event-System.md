@@ -57,6 +57,13 @@ Each [[Specialist Agents|specialist agent]] has its own dedicated task queue. Fi
 | `jwt` | JWT Agent | Python AI |
 | `openredirect` | Redirect Agent | Python AI |
 | `prototype_pollution` | Prototype Agent | Python AI |
+| `csti` | CSTI Agent | Python AI |
+| `mass_assignment` | Mass Assignment Agent | Python AI |
+| `header_injection` | Header Injection Agent | Python AI |
+| `api_security` | API Security Agent | Python AI |
+| `file_upload` | File Upload Agent | Python AI |
+
+The full set of 15 specialist queues matches the queue assignment in [[Scanning Pipeline]] and the agent roster in [[Specialist Agents]].
 
 ---
 
@@ -138,6 +145,18 @@ Scanning Engine --> Event Bus --> WebSocket Endpoints
 | `validation_complete` | Validation | Browser validation finished |
 | `scan_complete` | Pipeline | Scan execution finished |
 | `error` | Any | Error occurred in any component |
+
+### Verbose (Dotted) Events
+
+In addition to the canonical events above, the pipeline emits fine-grained **verbose events** using a dotted namespace (for example `exploit.*` and `auth.*`). These pass through the event bus under their own event type and drive the live [[Swarm Graph]] and scan console in the WEB dashboard.
+
+| Event | Source | Description |
+|-------|--------|-------------|
+| `exploit.<type>.level.started` | Specialist | An agent began an escalation level (e.g. `exploit.xss.level.started`, levels L1-L6) for a target |
+| `exploit.<type>.level.completed` | Specialist | An escalation level finished, carrying its per-level confirmation status |
+| `auth.phase.started` | Auth | Pre-scan authentication / auth-discovery phase began |
+| `auth.step` | Auth | An individual login step ran during automatic authentication |
+| `auth.success` / `auth.failed` | Auth | Authentication completed successfully or failed |
 
 ### Event Structure
 

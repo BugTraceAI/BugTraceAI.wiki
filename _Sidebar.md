@@ -27,6 +27,7 @@
   * [[Queue and Event System]]
   * [[Validation System]]
   * [[Report Generation]]
+  * [[Reporting Failover]]
   * [[Configuration]]
 
 ---
@@ -42,6 +43,10 @@
 * [[BugTraceAI-WEB]]
   * [[Security Toolkit]]
   * [[Real-time Scan Monitoring]]
+  * [[Swarm Graph]]
+  * [[AIrepeater]]
+  * [[Model Lab]]
+  * [[Provider Selection]]
 
 ---
 

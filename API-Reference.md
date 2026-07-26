@@ -219,9 +219,9 @@ GET /api/config
   "SAFE_MODE": false,
   "MAX_DEPTH": 3,
   "MAX_URLS": 500,
-  "DEFAULT_MODEL": "qwen/qwen3-coder",
-  "CODE_MODEL": "qwen/qwen3-coder",
-  "ANALYSIS_MODEL": "qwen/qwen3-coder",
+  "DEFAULT_MODEL": "google/gemini-3-flash-preview",
+  "CODE_MODEL": "deepseek/deepseek-chat-v3-0324",
+  "ANALYSIS_MODEL": "anthropic/claude-haiku-4.5",
   "HEADLESS_BROWSER": true,
   "EARLY_EXIT_ON_FINDING": false,
   "STOP_ON_CRITICAL": false,
@@ -290,12 +290,61 @@ Manage the active LLM provider/preset used by the CLI.
 
 | Endpoint | Purpose |
 |----------|---------|
-| `GET /api/providers` | List available provider presets (e.g. `openrouter`, `openrouter-v2`, `zai`) |
+| `GET /api/providers` | List available provider presets (e.g. `openrouter`, `openrouter-v2`, `anthropic`, `zai`) |
 | `GET /api/provider` | Get the currently active provider |
 | `GET /api/providers/{id}` | Get a specific provider preset |
 | `PUT /api/provider` | Switch the active provider |
 | `POST /api/provider/test` | Test connectivity / key for a provider |
 | `PATCH /api/provider/models` | Update the per-task model assignment |
+
+---
+
+## Model Lab
+
+The integrated Model Lab (model-eval) benchmark compares OpenRouter models through the CLI API. It can run with its **own** OpenRouter key, independent of the scanner's active provider: the GET endpoints accept the key via an `X-OpenRouter-Key` header, and `POST /api/model-eval` accepts it as an `api_key` field in the request body. Without a supplied key, the active provider's key is used. The key always stays server-side.
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /api/model-eval/models` | Proxy the OpenRouter model catalog (id, name, pricing) |
+| `GET /api/model-eval/test-key` | Validate an OpenRouter key against OpenRouter's authenticated `/key` endpoint (returns label/credit, consumes no tokens) before running a benchmark |
+| `POST /api/model-eval` | Start a benchmark job; returns the job id and a WebSocket URL for live progress |
+| `GET /api/model-eval/{job_id}/results` | Fetch results for a job |
+| `DELETE /api/model-eval/{job_id}` | Cancel a running job |
+| `GET /api/model-eval/history` | List recent benchmark runs |
+| `GET /api/model-eval/history/{run_id}` | Fetch one persisted run with its ranked results |
+| `DELETE /api/model-eval/history/{run_id}` | Delete a single persisted run |
+
+### Start a Benchmark
+
+```http
+POST /api/model-eval
+Content-Type: application/json
+
+{
+  "models": ["google/gemini-3-flash-preview", "anthropic/claude-haiku-4.5"],
+  "suite_id": "quick-v3",
+  "runs": 2,
+  "mutation_probe": false,
+  "api_key": "sk-or-v1-..."
+}
+```
+
+The benchmark scores candidates with a quality-dominant composite and reports a per-slot leaderboard (best model for the MUTATION / SKEPTICAL / ANALYSIS / REPORTING slots). Suites: `quick-v3` (default) and `advanced-v2`. See [[Configuration]] for the `MODELLAB_*` scoring knobs.
+
+### Validate a Key
+
+```http
+GET /api/model-eval/test-key
+X-OpenRouter-Key: sk-or-v1-...
+```
+
+### Live Progress (WebSocket)
+
+```
+/api/ws/model-eval/{job_id}
+```
+
+Streams per-model progress events while a benchmark runs, mirroring the REST job state.
 
 ---
 

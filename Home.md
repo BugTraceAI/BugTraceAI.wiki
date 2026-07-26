@@ -75,9 +75,9 @@ BugTraceAI is an opensource, self-hosted security platform that combines autonom
 
 | Component | Version | Highlights |
 |-----------|---------|------------|
-| **BugTraceAI-CLI** | `v3.5.7-beta` | YAML auth configs with TOTP/2FA, resumable scans, model evaluation script, scan lifecycle reliability improvements |
-| **BugTraceAI-WEB** | `v1.0.0-beta` | API Discovery persistence, YAML auth upload, scan resume controls, WebSec Agent web browsing toggle, improved CLI configuration tab |
-| **BugTraceAI-Launcher** | `v2.8.3` | AI Setup & Repair Assistant (install or repair), native Docker build output, multi-distro dependency install, hardened (600) config files, masked API-key entry |
+| **BugTraceAI-CLI** | `v3.7.12-beta` | Integrated Model Lab benchmarking (per-slot leaderboard, `quick-v3`/`advanced-v2` suites, MUTATION diversity probe), Anthropic direct-API provider (`x-api-key`, Messages API), scoped reporting/enrichment failover with provenance telemetry, CDP Phase-5 XSS/CSTI/SSTI confirmation, dedup and false-positive hardening |
+| **BugTraceAI-WEB** | `v1.5.40-beta` | AIrepeater multi-tab HTTP request workbench (manual + agent-driven), Live Swarm Graph with per-agent L1->L6 escalation ladders, Model Lab sidebar module at `/modellab`, Anthropic chat provider, curated OpenRouter model pack with Thinking/High/xHigh reasoning control |
+| **BugTraceAI-Launcher** | `v2.8.6` | AI Setup & Repair Assistant on DeepSeek V3 with automatic Claude Haiku 4.5 fallback, install or repair/diagnose modes, native Docker build output, multi-distro dependency install, hardened (600) config files, masked API-key entry |
 
 ---
 
